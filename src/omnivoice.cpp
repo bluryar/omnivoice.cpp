@@ -6,6 +6,11 @@
 #include "ggml-cuda.h"
 #endif
 
+#if defined(GGML_USE_VULKAN)
+#include "ggml-vulkan.h"
+#endif
+
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -44,6 +49,13 @@ struct BackendHandle {
             buft = ggml_backend_cuda_buffer_type(options.device);
 #else
             throw std::runtime_error("CUDA backend is not available in this build");
+#endif
+        } else if (name == "vulkan") {
+#if defined(GGML_USE_VULKAN)
+            backend = ggml_backend_vk_init(options.device);
+            buft = ggml_backend_vk_buffer_type(options.device);
+#else
+            throw std::runtime_error("vulkan backend is not available in this build");
 #endif
         } else if (name == "cpu") {
             backend = ggml_backend_cpu_init();

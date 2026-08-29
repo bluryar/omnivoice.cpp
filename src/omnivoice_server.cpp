@@ -253,6 +253,7 @@ int main(int argc, char ** argv) {
         else if (key == "--backend") {
             cfg.backend = need("--backend");
             if (cfg.backend == "rocm" || cfg.backend == "hip") cfg.backend = "cuda";
+            if (cfg.backend == "vulkan") cfg.backend = "vulkan";
         } else if (key == "--device") {
             std::string dev = need("--device");
             if (dev == "cpu") cfg.backend = "cpu";
@@ -260,6 +261,8 @@ int main(int argc, char ** argv) {
                 cfg.backend = "cuda";
                 auto pos = dev.find(':');
                 if (pos != std::string::npos) cfg.device = parse_int_option(dev.substr(pos + 1), "--device");
+            } else if (dev.rfind("vulkan", 0) == 0) { 
+                cfg.backend = "vulkan";
             } else {
                 throw std::runtime_error("unsupported --device: " + dev);
             }
