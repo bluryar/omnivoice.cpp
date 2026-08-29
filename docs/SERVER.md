@@ -6,13 +6,13 @@ Unlike the CLI tool (which loads the model, generates audio, and exits), the ser
 
 ## Quick Start
 
-# Build for CUDA/cpu backend
+### Build for CUDA/cpu backend
 ```bash
 cmake -B build
 cmake --build build -j$(nproc)
 ```
 
-# Build with hip/ROCm backend (not recommanded - so slow)
+### Build with hip/ROCm backend (not recommanded - so slow)
 You need to specify your GPU architecture in GFX_NAME.
 You can get AMD official list for most GPUs [here](https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html "AMD GPU Specifications"). For august 2026 AMD dropped some older cards from this table so you can find it [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki/AMD-GPU-Arches-Lists-Map "AMD GPU Arches Lists Map")
 ```bash
@@ -21,17 +21,25 @@ cmake -B bulld -DGGML_HIP=ON -DGPU_TARGETS=$GFX_NAME
 cmake --build build -j$(nproc)
 ```
 
-# Build for Vulkan backend
+### Build for Vulkan backend
 ```bash
 cmake -B build -DGGML_VULKAN=ON
 cmake --build build -j$(nproc)
 ```
 
-# Run (CPU)
+## Run (CPU)
+```bash
 ./build/omnivoice-server --model path/to/model.gguf
+```
 
-# Run (CUDA)
+## Run (CUDA/hip/ROCm)
+```bash
 ./build/omnivoice-server --model path/to/model.gguf --device cuda:0
+```
+
+## Run (vulkan)
+```bash
+./build/omnivoice-server --model path/to/model.gguf --device vulkan:0
 ```
 
 The server listens on `0.0.0.0:8000` by default.
